@@ -1,0 +1,126 @@
+        :root {
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --card-bg: #0f172a;
+            --card-hover-bg: #1e293b;
+            --primary-color: #00ffff;
+            --accent-color: #00ffff;
+            --border-color: #334155;
+            --tag-bg: rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes subtle-grid-anim {
+            0% {
+                background-position: 0 0, 0 0, 0 0;
+            }
+            100% {
+                background-position: 20px 20px, 40px 40px, 60px 60px;
+            }
+        }
+        
+        /* Meteor animation */
+        @keyframes meteor-fall {
+            0% {
+                transform: translateY(-100vh) translateX(-100vw) rotate(45deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) translateX(100vw) rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        body {
+            font-family: 'Source Code Pro', monospace;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.5s, color 0.5s;
+            overflow: hidden; /* Prevent body scroll */
+        }
+        
+        /* The container for the meteors to ensure they are full screen */
+        #meteor-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* The falling meteor effect */
+        .meteor {
+            position: absolute;
+            background-color: var(--primary-color);
+            height: 1px;
+            width: 1px;
+            border-radius: 50%;
+            box-shadow: 0 0 5px 1px var(--primary-color);
+            animation: meteor-fall linear infinite;
+        }
+
+        /* Subtle animated grid background pattern on card */
+        .card-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.1;
+            pointer-events: none;
+            z-index: 0;
+            animation: subtle-grid-anim 60s linear infinite;
+        }
+        
+        h1, h2, .code-font {
+            font-family: 'Source Code Pro', monospace;
+        }
+        
+        .nav-link.active {
+            position: relative;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 2px;
+            background-color: var(--primary-color);
+            border-radius: 0;
+        }
+
+        /* All content sections are full-size and switch visibility */
+        .page-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow-y: scroll; /* Enable scroll */
+            padding: 1.5rem;
+        }
+        
+        .page-content.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* Hide scrollbar for content sections */
+        .page-content::-webkit-scrollbar {
+            width: 0;
+        }
+        .page-content::-webkit-scrollbar-thumb {
+            background: transparent;
+        }
